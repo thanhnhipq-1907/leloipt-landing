@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Kiểm Tra Trực Tuyến - Trường THCS & THPT Lê Lợi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .logo-hover:hover img {
+      animation: floatSlow 1.6s ease-in-out infinite;
+    }
+    .card-glow-thcs:hover {
+      box-shadow: 0 18px 35px -10px rgba(5, 150, 105, 0.22);
+    }
+    .card-glow-thpt:hover {
+      box-shadow: 0 18px 35px -10px rgba(29, 91, 216, 0.25);
+    }
+    /* Background bên ngoài (có mạng network): Gradient sáng, chuyển sang màu trắng nhiều hơn */
+    .tech-bg {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(186, 230, 253, 0.22), transparent 38%),
+        radial-gradient(circle at 90% 85%, rgba(224, 242, 254, 0.18), transparent 40%),
+        linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 24%, #ffffff 52%, #ffffff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .tech-bg svg.network-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    @keyframes pulseNode {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.12); }
+    }
+    .node-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseNode 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-800">
+
+  <!-- HEADER ĐỒNG BỘ TÔNG XANH DƯƠNG NHẠT -->
+  <header class="w-full bg-gradient-to-r from-[#d8e8f8] via-[#eaf3fc] to-[#d8e8f8] border-b border-[#b9d4ee] py-3.5 px-4 relative z-20 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-col items-center text-center gap-2.5">
+      <!-- Logo & Tên trường -->
+      <div class="flex items-center justify-center gap-3">
+        <img
+          src="./logo-truong.png"
+          onerror="this.onerror=null; this.src='./logo-thcs.png';"
+          alt="Logo Trường THCS & THPT Lê Lợi"
+          class="w-11 h-11 sm:w-12 sm:h-12 object-contain rounded-full bg-white/90 p-0.5 shadow-sm ring-2 ring-[#1d5bd8]/20"
+        />
+        <div class="text-left">
+          <div class="text-base sm:text-lg font-extrabold text-[#0c2d6b] leading-tight uppercase tracking-wide">
+            Trường THCS &amp; THPT Lê Lợi
+          </div>
+          <div class="text-xs italic text-[#1d5bd8] font-medium">
+            Rèn đức luyện tài - Vững bước tương lai
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh thông tin liên hệ -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-white/80 backdrop-blur-sm border border-[#bfd7ef] text-[#153e75] text-[11px] sm:text-xs px-4 py-1.5 rounded-full shadow-xs">
+        <span class="flex items-center gap-1">
+          <span>📍</span>
+          <span>111 Nguyễn Hội, Phường Bình Thuận, Tỉnh Lâm Đồng</span>
+        </span>
+        <span class="hidden sm:inline text-[#93c5fd]">|</span>
+        <span class="flex items-center gap-1">
+          <span>📞</span>
+          <span>Hotline: <b>1900633377 - 0989120420</b></span>
+        </span>
+        <span class="hidden sm:inline text-[#93c5fd]">|</span>
+        <span class="flex items-center gap-1">
+          <span>✉️</span>
+          <span>Email: <b>c3leloi.binhthuan@moet.edu.vn</b></span>
+        </span>
+        <span class="hidden md:inline text-[#93c5fd]">|</span>
+        <span class="flex items-center gap-1">
+          <span>🌐</span>
+          <span>Website: <a href="https://leloipt.edu.vn" target="_blank" class="font-bold text-[#0c2d6b] hover:underline">https://leloipt.edu.vn</a></span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- KHU VỰC CHÍNH: NỀN TRẮNG SÁNG + MẠNG NETWORK MỜ DỊU -->
+  <main class="flex-1 w-full tech-bg px-3 sm:px-6 flex justify-center items-stretch">
+    <!-- Lớp SVG mạng lưới đường nối & vòng tròn đồng tâm (đã làm mờ) -->
+    <svg class="network-layer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Đường thẳng kết nối mờ -->
+      <g stroke="#93c5fd" stroke-width="1.2" stroke-opacity="0.35" fill="none">
+        <!-- Cụm trái -->
+        <polyline points="-40,120 140,210 260,110 420,180" />
+        <polyline points="-20,420 130,360 210,510 340,470" />
+        <polyline points="140,210 130,360 40,560 180,690 360,640" />
+        <line x1="260" y1="110" x2="180" y2="-20" />
+        <line x1="130" y1="360" x2="290" y2="290" />
+        <line x1="210" y1="510" x2="180" y2="690" />
+        <line x1="40" y1="560" x2="-30" y2="710" />
+        <!-- Cụm phải -->
+        <polyline points="1480,140 1310,230 1190,120 1020,210" />
+        <polyline points="1460,460 1290,390 1210,540 1070,480" />
+        <polyline points="1310,230 1290,390 1380,610 1220,720 1050,650" />
+        <line x1="1190" y1="120" x2="1270" y2="-20" />
+        <line x1="1290" y1="390" x2="1130" y2="310" />
+        <line x1="1210" y1="540" x2="1220" y2="720" />
+        <line x1="1380" y1="610" x2="1470" y2="730" />
+      </g>
+
+      <!-- Vòng tròn đồng tâm mờ -->
+      <g fill="none" stroke="#60a5fa">
+        <!-- Trái trên -->
+        <circle cx="140" cy="210" r="24" stroke-opacity="0.22" stroke-width="1.2" />
+        <circle cx="140" cy="210" r="40" stroke-opacity="0.12" stroke-width="1" />
+        <!-- Trái giữa -->
+        <circle cx="130" cy="360" r="18" stroke-opacity="0.24" stroke-width="1.2" />
+        <circle cx="130" cy="360" r="32" stroke-opacity="0.12" stroke-width="1" />
+        <!-- Trái dưới -->
+        <circle cx="180" cy="690" r="26" stroke-opacity="0.22" stroke-width="1.2" />
+        <circle cx="180" cy="690" r="42" stroke-opacity="0.12" stroke-width="1" />
+        <circle cx="180" cy="690" r="58" stroke-opacity="0.07" stroke-width="1" />
+
+        <!-- Phải trên -->
+        <circle cx="1310" cy="230" r="22" stroke-opacity="0.22" stroke-width="1.2" />
+        <circle cx="1310" cy="230" r="36" stroke-opacity="0.12" stroke-width="1" />
+        <!-- Phải giữa -->
+        <circle cx="1290" cy="390" r="28" stroke-opacity="0.24" stroke-width="1.2" />
+        <circle cx="1290" cy="390" r="44" stroke-opacity="0.12" stroke-width="1" />
+        <circle cx="1290" cy="390" r="62" stroke-opacity="0.07" stroke-width="1" />
+        <!-- Phải dưới -->
+        <circle cx="1220" cy="720" r="20" stroke-opacity="0.22" stroke-width="1.2" />
+      </g>
+
+      <!-- Các nút tròn đặc mờ -->
+      <g>
+        <!-- Cụm trái -->
+        <circle class="node-pulse" cx="140" cy="210" r="6" fill="#3b82f6" fill-opacity="0.45" />
+        <circle cx="260" cy="110" r="4.5" fill="#60a5fa" fill-opacity="0.45" />
+        <circle class="node-pulse" cx="130" cy="360" r="5.5" fill="#38bdf8" fill-opacity="0.45" style="animation-delay:1s" />
+        <circle cx="210" cy="510" r="5" fill="#60a5fa" fill-opacity="0.35" />
+        <circle cx="40" cy="560" r="4" fill="#93c5fd" fill-opacity="0.45" />
+        <circle class="node-pulse" cx="180" cy="690" r="6.5" fill="#2563eb" fill-opacity="0.4" style="animation-delay:2s" />
+        <circle cx="290" cy="290" r="3.5" fill="#10b981" fill-opacity="0.4" />
+        <!-- Cụm phải -->
+        <circle class="node-pulse" cx="1310" cy="230" r="6" fill="#3b82f6" fill-opacity="0.45" style="animation-delay:0.5s" />
+        <circle cx="1190" cy="120" r="4.5" fill="#60a5fa" fill-opacity="0.45" />
+        <circle class="node-pulse" cx="1290" cy="390" r="7" fill="#38bdf8" fill-opacity="0.45" style="animation-delay:1.5s" />
+        <circle cx="1210" cy="540" r="5" fill="#60a5fa" fill-opacity="0.35" />
+        <circle cx="1380" cy="610" r="4.5" fill="#93c5fd" fill-opacity="0.45" />
+        <circle class="node-pulse" cx="1220" cy="720" r="6" fill="#2563eb" fill-opacity="0.4" style="animation-delay:2.5s" />
+        <circle cx="1130" cy="310" r="3.5" fill="#10b981" fill-opacity="0.4" />
+      </g>
+    </svg>
+
+    <!-- KHUNG NỘI DUNG CHÍNH: GIỮ NGUYÊN MÀU TRẮNG TINH -->
+    <div class="relative z-10 max-w-4xl w-full bg-white shadow-2xl shadow-[#0c2d6b]/10 border-x border-sky-100 px-5 sm:px-10 py-8 sm:py-10 text-center">
+
+      <!-- Badge & Tiêu đề chính -->
+      <div class="relative mb-8 sm:mb-10 pt-1">
+        <!-- Nền sáng mờ trang trí phía sau -->
+        <div class="absolute inset-x-0 -top-4 mx-auto w-72 h-24 bg-sky-100/70 rounded-full blur-2xl -z-10"></div>
+
+        <!-- Badge trực tuyến -->
+        <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#0044a9] to-[#1d5bd8] text-white shadow-md shadow-blue-600/20 mb-4">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <span class="font-bold text-xs sm:text-sm tracking-widest uppercase">
+            Cổng kiểm tra trực tuyến
+          </span>
+        </div>
+
+        <!-- Tên trường dạng Gradient -->
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight uppercase leading-tight bg-gradient-to-r from-[#0c2d6b] via-[#1d5bd8] to-[#0284c7] bg-clip-text text-transparent">
+          Trường THCS &amp; THPT Lê Lợi
+        </h1>
+
+        <!-- Thanh gạch trang trí đồng bộ màu 2 cổng + vàng footer -->
+        <div class="flex items-center justify-center gap-1.5 my-3.5">
+          <span class="h-1 w-8 rounded-full bg-[#1d5bd8]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#facc15]"></span>
+          <span class="h-1 w-8 rounded-full bg-[#008c62]"></span>
+        </div>
+
+        <!-- Mô tả ngắn gọn, dễ đọc -->
+        <p class="text-slate-600 text-xs sm:text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+          Nền tảng thi &amp; kiểm tra trực tuyến an toàn, minh bạch.
+          Vui lòng chọn <strong class="text-[#0c2d6b] font-semibold">đúng cấp học</strong> của em để vào thi
+          hoặc <strong class="text-[#0c2d6b] font-semibold">cài đặt ứng dụng về máy</strong>.
+        </p>
+      </div>
+
+      <!-- 2 Thẻ chọn cổng THCS & THPT -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 max-w-3xl mx-auto">
+
+        <!-- Cổng THCS -->
+        <div class="logo-hover card-glow-thcs group rounded-2xl border-2 border-[#a7e3cc] hover:border-[#008c62] bg-white p-6 transition-all duration-300 flex flex-col items-center shadow-sm">
+          <div class="w-36 h-36 sm:w-44 sm:h-44 mb-4 rounded-[2rem] overflow-hidden shadow-md ring-4 ring-emerald-50 group-hover:ring-emerald-100 transition">
+            <img
+              src="./logo-thcs.png"
+              alt="Logo Thi trực tuyến THCS Lê Lợi"
+              class="w-full h-full object-contain bg-white"
+            />
+          </div>
+          <h2 class="text-xl font-extrabold text-[#047857] uppercase">Cổng THCS</h2>
+          <p class="text-xs sm:text-sm font-medium text-[#059669] mt-1 mb-5">
+            Dành cho khối 6, 7, 8, 9
+          </p>
+
+          <div class="w-full space-y-2.5 mt-auto">
+            <a
+              href="https://thcs-leloipt.vercel.app"
+              class="block w-full py-3 px-4 rounded-xl bg-[#008c62] hover:bg-[#007350] active:scale-[0.98] text-white font-bold text-sm shadow-sm transition"
+            >
+              Vào thi THCS ngay
+            </a>
+            <a
+              href="https://thcs-leloipt.vercel.app/?install=1"
+              class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-[#34d399] bg-[#f0fdf9] hover:bg-[#dcfce7] active:scale-[0.98] text-[#047857] font-semibold text-xs sm:text-sm transition"
+            >
+              <span>📲</span>
+              <span>Tải ứng dụng về máy</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cổng THPT -->
+        <div class="logo-hover card-glow-thpt group rounded-2xl border-2 border-[#b9d4f6] hover:border-[#1d5bd8] bg-white p-6 transition-all duration-300 flex flex-col items-center shadow-sm">
+          <div class="w-36 h-36 sm:w-44 sm:h-44 mb-4 rounded-[2rem] overflow-hidden shadow-md ring-4 ring-blue-50 group-hover:ring-blue-100 transition">
+            <img
+              src="./logo-thpt.png"
+              alt="Logo Thi trực tuyến THPT Lê Lợi"
+              class="w-full h-full object-contain bg-white"
+            />
+          </div>
+          <h2 class="text-xl font-extrabold text-[#1d4ed8] uppercase">Cổng THPT</h2>
+          <p class="text-xs sm:text-sm font-medium text-[#2563eb] mt-1 mb-5">
+            Dành cho khối 10, 11, 12
+          </p>
+
+          <div class="w-full space-y-2.5 mt-auto">
+            <a
+              href="https://thpt-leloipt.vercel.app"
+              class="block w-full py-3 px-4 rounded-xl bg-[#1d5bd8] hover:bg-[#1748ad] active:scale-[0.98] text-white font-bold text-sm shadow-sm transition"
+            >
+              Vào thi THPT ngay
+            </a>
+            <a
+              href="https://thpt-leloipt.vercel.app/?install=1"
+              class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-[#60a5fa] bg-[#eff6ff] hover:bg-[#dbeafe] active:scale-[0.98] text-[#1d4ed8] font-semibold text-xs sm:text-sm transition"
+            >
+              <span>📲</span>
+              <span>Tải ứng dụng về máy</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER XANH DƯƠNG ĐẬM -->
+  <footer class="w-full bg-gradient-to-r from-[#0c2d6b] via-[#0044a9] to-[#0c2d6b] text-white border-t-4 border-[#facc15] py-3.5 px-4 relative z-20">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- 3 Cam kết -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm">🛡️</span>
+          <div class="text-left leading-tight">
+            <div class="font-bold">An toàn</div>
+            <div class="text-blue-100 text-[11px]">Bảo mật</div>
+          </div>
+        </div>
+        <div class="hidden sm:block h-6 w-px bg-white/25"></div>
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm">⚡</span>
+          <div class="text-left leading-tight">
+            <div class="font-bold">Nhanh chóng</div>
+            <div class="text-blue-100 text-[11px]">Thuận tiện</div>
+          </div>
+        </div>
+        <div class="hidden sm:block h-6 w-px bg-white/25"></div>
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm">📈</span>
+          <div class="text-left leading-tight">
+            <div class="font-bold">Chính xác</div>
+            <div class="text-blue-100 text-[11px]">Hiệu quả</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khẩu hiệu bên phải -->
+      <div class="font-bold italic text-sm sm:text-base tracking-wide text-white">
+        Cùng Lê Lợi - Vươn tới thành công! ✨
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
